@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री.आनंद कुलकर्णी गुरुजी.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- App Container for SPA feeling -->
+    <div class="app-container">
+
+        <!-- Page 1: Home Screen -->
+        <section id="home-screen" class="screen active">
+            <div class="hero-image">
+                <img src="ganpati.jpg" alt="Shree Ganesha" class="ganpati-img">
+            </div>
+            <div class="content">
+                <h1 class="title">श्री गुरुजी</h1>
+                <h2 class="subtitle">श्री.आनंद कुलकर्णी गुरुजी.</h2>
+                
+                <a href="tel:9403325949" class="contact-link">
+                    <span class="icon">📞</span> +91 940332 5949
+                </a>
+
+                <div class="action-buttons">
+                    <button class="btn primary" onclick="navigate('puja-screen')">पूजा</button>
+                    <button class="btn secondary" onclick="navigate('patrika-screen')">पत्रिका</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 2: Puja List Screen -->
+        <section id="puja-screen" class="screen">
+            <header class="top-nav">
+                <button class="back-btn" onclick="navigate('home-screen')">← मागे जा</button>
+                <h2>पूजा सेवा</h2>
+            </header>
+            <div class="list-container">
+                <ul class="puja-list" id="puja-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Page 4: Patrika Options Screen -->
+        <section id="patrika-screen" class="screen">
+            <header class="top-nav">
+                <button class="back-btn" onclick="navigate('home-screen')">← मागे जा</button>
+                <h2>पत्रिका सेवा</h2>
+            </header>
+            <div class="options-container">
+                <img src="kundaliimage.png" alt="Kundali" class="kundali-img">
+                <button class="btn full-width" onclick="navigate('form-screen-1')">हस्तलिखित जन्म पत्रिका</button>
+                <button class="btn full-width" onclick="navigate('form-screen-2')">कुंडली मार्गदर्शन आणि उपाय</button>
+                <button class="btn full-width" onclick="navigate('form-screen-3')">गुण मिलन</button>
+            </div>
+        </section>
+
+        <!-- Page 5: Form 1 - Hastalikhit Patrika -->
+        <section id="form-screen-1" class="screen">
+            <header class="top-nav">
+                <button class="back-btn" onclick="navigate('patrika-screen')">← मागे जा</button>
+                <h2>हस्तलिखित जन्म पत्रिका</h2>
+            </header>
+            <form class="data-form" onsubmit="submitForm(event, 'हस्तलिखित जन्म पत्रिका')">
+                <div class="form-group">
+                    <label>नाव (Name)</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म तारीख (Date of Birth)</label>
+                    <input type="date" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म वेळ (Time of Birth)</label>
+                    <input type="time" name="tob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म स्थान (Place of Birth)</label>
+                    <input type="text" name="pob" required>
+                </div>
+                <button type="submit" class="btn primary submit-btn">माहिती पाठवा (Submit)</button>
+            </form>
+        </section>
+
+        <!-- Page 6: Form 2 - Kundali Margdarshan -->
+        <section id="form-screen-2" class="screen">
+            <header class="top-nav">
+                <button class="back-btn" onclick="navigate('patrika-screen')">← मागे जा</button>
+                <h2>कुंडली मार्गदर्शन</h2>
+            </header>
+            <form class="data-form" onsubmit="submitForm(event, 'कुंडली मार्गदर्शन आणि उपाय')">
+                <div class="form-group">
+                    <label>नाव (Name)</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म तारीख (Date of Birth)</label>
+                    <input type="date" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म वेळ (Time of Birth)</label>
+                    <input type="time" name="tob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म स्थान (Place of Birth)</label>
+                    <input type="text" name="pob" required>
+                </div>
+                <div class="form-group">
+                    <label>प्रश्न (Your Questions)</label>
+                    <textarea name="questions" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn primary submit-btn">माहिती पाठवा (Submit)</button>
+            </form>
+        </section>
+
+        <!-- Page 7: Form 3 - Guna Milan -->
+        <section id="form-screen-3" class="screen">
+            <header class="top-nav">
+                <button class="back-btn" onclick="navigate('patrika-screen')">← मागे जा</button>
+                <h2>गुण मिलन</h2>
+            </header>
+            <form class="data-form" onsubmit="submitGunaMilan(event)">
+                <h3 class="section-title">वर (Groom)</h3>
+                <div class="form-group">
+                    <label>नाव (Name)</label>
+                    <input type="text" id="groom_name" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म तारीख (DOB)</label>
+                    <input type="date" id="groom_dob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म वेळ (Time)</label>
+                    <input type="time" id="groom_tob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म स्थान (Place)</label>
+                    <input type="text" id="groom_pob" required>
+                </div>
+
+                <h3 class="section-title mt-4">वधू (Bride)</h3>
+                <div class="form-group">
+                    <label>नाव (Name)</label>
+                    <input type="text" id="bride_name" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म तारीख (DOB)</label>
+                    <input type="date" id="bride_dob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म वेळ (Time)</label>
+                    <input type="time" id="bride_tob" required>
+                </div>
+                <div class="form-group">
+                    <label>जन्म स्थान (Place)</label>
+                    <input type="text" id="bride_pob" required>
+                </div>
+
+                <button type="submit" class="btn primary submit-btn">माहिती पाठवा (Submit)</button>
+            </form>
+        </section>
+
+        <!-- Popup Overlay -->
+        <div id="popup-overlay" class="overlay">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup()">✕</button>
+                <h2 id="popup-title">पूजा</h2>
+                <div class="popup-actions">
+                    <button class="btn primary" onclick="bookPooja()">Book Pooja</button>
+                    <a href="yadi.pdf" target="_blank" class="btn secondary">View Yadi</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
