@@ -20,19 +20,26 @@ const pujas = [
 document.addEventListener('DOMContentLoaded', () => {
     populatePujaList();
     
-    // Set current date in forms
-    const today = new Date().toISOString().split('T')[0];
+    // Set current date in forms using local timezone
+    const date = new Date();
+    const today = new Date(date.getTime() - (date.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
     document.querySelectorAll('input[type="date"]').forEach(input => {
         input.value = today;
     });
 });
 
+let isAnimating = false;
+
 // Navigation Function
 function navigate(targetScreenId) {
+    if (isAnimating) return;
+    
     const currentScreen = document.querySelector('.screen.active');
     const nextScreen = document.getElementById(targetScreenId);
     
-    if (currentScreen && nextScreen) {
+    if (currentScreen && nextScreen && currentScreen !== nextScreen) {
+        isAnimating = true;
+        
         // Prepare next screen
         nextScreen.style.transform = 'translateX(100%)';
         nextScreen.style.opacity = '0';
@@ -53,6 +60,7 @@ function navigate(targetScreenId) {
             currentScreen.classList.remove('active');
             currentScreen.style.transform = '';
             currentScreen.style.opacity = '';
+            isAnimating = false;
         }, 400); // Matches var(--transition-speed)
     }
 }
@@ -128,7 +136,7 @@ function submitGunaMilan(event) {
     const bTob = document.getElementById('bride_tob').value;
     const bPob = document.getElementById('bride_pob').value;
     
-    let message = `नमस्कार गुरुजी,\nमला 'गुण मिलन' साठी माहिती पाठवायची आहे.\n\n`;
+    let message = `नमस्कार गुरुजी,\nमी 'गुण मिलन' साठी माहिती पाठवत आहे.\n\n`;
     
     message += `*वर (Groom):*\n`;
     message += `नाव: ${gName}\n`;

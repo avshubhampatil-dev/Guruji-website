@@ -31,7 +31,7 @@ h1, h2, h3 {
 .app-container {
     max-width: 480px;
     margin: 0 auto;
-    min-height: 100vh;
+    height: 100vh;
     background-color: var(--white);
     position: relative;
     overflow: hidden;
@@ -58,7 +58,6 @@ h1, h2, h3 {
     opacity: 1;
     transform: translateX(0);
     pointer-events: all;
-    position: relative; /* Let active screen dictate height */
 }
 
 .screen.fade-out {
